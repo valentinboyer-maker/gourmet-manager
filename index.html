@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gourmet Manager</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Gourmet Manager</h1>
+      <p>Gérez et partagez vos recettes culinaires</p>
+    </header>
+
+    <main>
+      <!-- Liste des recettes existantes -->
+      <section>
+        <h2>Mes recettes</h2>
+        <ul id="recipe-list"></ul>
+      </section>
+
+      <!-- Formulaire de création d'une recette -->
+      <section>
+        <h2>Ajouter une recette</h2>
+        <form id="recipe-form">
+          <label for="title">Titre *</label>
+          <input type="text" id="title" placeholder="Ex : Tarte Tatin" required />
+
+          <label for="description">Description *</label>
+          <textarea id="description" placeholder="Décrivez votre recette..." required></textarea>
+
+          <label for="ingredient-0">Ingrédients *</label>
+          <div id="ingredients-wrapper">
+            <div class="ingredient-field">
+              <input type="text" id="ingredient-0" placeholder="Ex : 200 g de farine" />
+            </div>
+          </div>
+          <button type="button" id="add-ingredient-btn" class="btn-add-ingredient">
+            + Ajouter un ingrédient
+          </button>
+
+          <label for="category">Catégorie *</label>
+          <select id="category" required>
+            <option value="">-- Choisir --</option>
+            <option value="Entrée">Entrée</option>
+            <option value="Plat">Plat</option>
+            <option value="Dessert">Dessert</option>
+          </select>
+
+          <button type="submit" class="btn-submit">Ajouter la recette</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- Notification de confirmation après ajout -->
+    <div id="toast">Recette ajoutée !</div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

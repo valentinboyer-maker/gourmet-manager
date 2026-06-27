@@ -1,0 +1,205 @@
+/* Réinitialisation de base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f9f5f0;
+  color: #333;
+}
+
+header {
+  background: #2c2c2c;
+  color: #fff;
+  padding: 20px 40px;
+  text-align: center;
+}
+
+header p {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Grille deux colonnes sur grand écran */
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+/* Une seule colonne sur tablette et mobile */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: #2c2c2c;
+  border-bottom: 2px solid #e8431a;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* --- Liste des recettes --- */
+#recipe-list {
+  list-style: none;
+}
+
+.recipe-item {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  cursor: pointer;
+  background: #fafafa;
+  transition: background 0.2s;
+}
+
+.recipe-header:hover {
+  background: #fff3ef;
+}
+
+.recipe-title {
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+.recipe-category {
+  font-size: 0.75rem;
+  background: #e8431a;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* Le détail est masqué par défaut et révélé via la classe .is-open */
+.recipe-detail {
+  display: none;
+  padding: 14px 16px;
+  border-top: 1px solid #eee;
+}
+
+.recipe-detail.is-open {
+  display: block;
+}
+
+.recipe-detail ul {
+  margin-top: 8px;
+  padding-left: 20px;
+}
+
+.empty-message {
+  color: #aaa;
+  padding: 20px;
+}
+
+/* --- Formulaire --- */
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 14px;
+  margin-bottom: 4px;
+}
+
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #e8431a;
+}
+
+.ingredient-field {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ingredient-field input {
+  flex: 1;
+}
+
+.btn-remove-ingredient {
+  background: #f44336;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 14px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn-add-ingredient {
+  background: #fff;
+  color: #e8431a;
+  border: 2px dashed #e8431a;
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-submit {
+  background: #e8431a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: 600;
+  margin-top: 18px;
+}
+
+/* --- Notification de confirmation --- */
+#toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #2c2c2c;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+
+#toast.is-visible {
+  opacity: 1;
+}
