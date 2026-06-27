@@ -1,7 +1,5 @@
-// Gourmet Manager — gestion des recettes côté client (prototype statique)
-// Les données vivent en mémoire : aucune base de données dans ce prototype front.
+// Prototype front : les recettes vivent en mémoire, pas de back ici.
 
-// Trois recettes de démonstration au chargement de la page
 const recipes = [
   {
     title: "Soupe à l'oignon",
@@ -24,14 +22,12 @@ const recipes = [
   },
 ];
 
-// Références aux éléments du DOM réutilisés
 const recipeListElement = document.getElementById("recipe-list");
 const recipeForm = document.getElementById("recipe-form");
 const ingredientsWrapper = document.getElementById("ingredients-wrapper");
 const addIngredientButton = document.getElementById("add-ingredient-btn");
 const toast = document.getElementById("toast");
 
-// Construit et affiche la liste des recettes dans la page
 function renderRecipes() {
   if (recipes.length === 0) {
     recipeListElement.innerHTML = "<li class='empty-message'>Aucune recette pour le moment.</li>";
@@ -61,8 +57,7 @@ function renderRecipes() {
     .join("");
 }
 
-// Affiche ou masque le détail d'une recette au clic sur son titre.
-// On écoute la liste entière (délégation) plutôt que chaque recette individuellement.
+// Un seul écouteur sur la liste gère le clic de tous les titres (délégation).
 recipeListElement.addEventListener("click", (event) => {
   const header = event.target.closest(".recipe-header");
   if (!header) {
@@ -73,7 +68,6 @@ recipeListElement.addEventListener("click", (event) => {
   detail.classList.toggle("is-open");
 });
 
-// Ajoute dynamiquement un champ d'ingrédient, avec son bouton de suppression
 addIngredientButton.addEventListener("click", () => {
   const field = document.createElement("div");
   field.className = "ingredient-field";
@@ -88,7 +82,6 @@ addIngredientButton.addEventListener("click", () => {
   field.querySelector("input").focus();
 });
 
-// Soumission du formulaire : valide les champs puis crée la recette
 recipeForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -99,6 +92,7 @@ recipeForm.addEventListener("submit", (event) => {
     .map((input) => input.value.trim())
     .filter((value) => value !== "");
 
+  // Tous les champs sont obligatoires.
   if (!title || !description || !category || ingredients.length === 0) {
     alert("Merci de remplir tous les champs avant de valider.");
     return;
@@ -111,13 +105,11 @@ recipeForm.addEventListener("submit", (event) => {
   resetIngredientFields();
 });
 
-// Affiche une notification temporaire pendant trois secondes
 function showToast() {
   toast.classList.add("is-visible");
   setTimeout(() => toast.classList.remove("is-visible"), 3000);
 }
 
-// Remet la zone des ingrédients à un seul champ vide après un ajout
 function resetIngredientFields() {
   ingredientsWrapper.innerHTML = `
     <div class="ingredient-field">
@@ -126,5 +118,4 @@ function resetIngredientFields() {
   `;
 }
 
-// Affichage initial des recettes de démonstration
 renderRecipes();
